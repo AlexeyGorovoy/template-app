@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild("build-logic")
     repositories {
         google {
             content {
@@ -9,6 +10,9 @@ pluginManagement {
         }
         mavenCentral()
         gradlePluginPortal()
+    }
+    plugins {
+        kotlin("jvm") version "2.5.0"
     }
 }
 plugins {
@@ -22,6 +26,17 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "My Application"
+rootProject.name = "TemplateApp"
+
 include(":app")
- 
+
+include(":core:common")
+include(":core:network")
+include(":core:database")
+include(":core:designsystem")
+include(":core:testing")
+
+include(":feature:repolist:api")
+include(":feature:repolist:impl")
+include(":feature:repodetail:api")
+include(":feature:repodetail:impl")
