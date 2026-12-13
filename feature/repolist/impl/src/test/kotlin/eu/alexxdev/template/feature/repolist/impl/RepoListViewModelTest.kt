@@ -2,6 +2,7 @@ package eu.alexxdev.template.feature.repolist.impl
 
 import app.cash.turbine.test
 import eu.alexxdev.template.core.testing.MainDispatcherRule
+import eu.alexxdev.template.feature.repolist.api.RepoListKey
 import eu.alexxdev.template.feature.repolist.impl.domain.ObserveReposByStarsUseCase
 import eu.alexxdev.template.feature.repolist.impl.ui.RepoListIntent
 import eu.alexxdev.template.feature.repolist.impl.ui.RepoListState
@@ -19,8 +20,14 @@ class RepoListViewModelTest {
     private val lessStarred = repoSummary(id = 1, stars = 10)
     private val moreStarred = repoSummary(id = 2, stars = 500)
 
+    private val key = RepoListKey("test_query")
+
     private fun viewModel(repository: FakeRepoListRepository) =
-        RepoListViewModel(ObserveReposByStarsUseCase(repository), repository)
+        RepoListViewModel(
+            key = key,
+            observeReposByStars = ObserveReposByStarsUseCase(repository),
+            repository = repository,
+        )
 
     @Test
     fun `loads repositories on start, most starred first`() = runTest {
@@ -87,5 +94,16 @@ class RepoListViewModelTest {
             val actualRefreshedState = expectMostRecentItem()
             assertEquals(expectedRefreshedState, actualRefreshedState)
         }
+    }
+
+    @Test
+    fun `refreshes with the query from the route key, on start and on refresh intent`() = runTest {
+        val repository = FakeRepoListRepository()
+
+        val viewModel = viewModel(repository)
+        assertEquals(listOf(key.query), repository.refreshedQueries)
+
+        viewModel.onIntent(RepoListIntent.Refresh)
+        assertEquals(listOf(key.query, key.query), repository.refreshedQueries)
     }
 }

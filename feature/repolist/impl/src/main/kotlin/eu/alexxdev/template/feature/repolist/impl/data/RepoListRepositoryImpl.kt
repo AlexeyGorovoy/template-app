@@ -20,17 +20,18 @@ internal class RepoListRepositoryImpl @Inject constructor(
 ) : RepoListRepository {
 
     override fun observeRepos(): Flow<List<RepoSummary>> {
+        // TODO = this returns old cached values even if the query doesn't match
+        //  - store query and fetch using it
+        //  - decide how many recent queries to keep and when to evict them
         return repoDao
             .observeAll()
             .map { entities -> entities.map(RepoEntity::toDomain) }
     }
 
-    override suspend fun refresh() = withContext(ioDispatcher) {
-        val repos = service.searchRepositories(SEARCH_QUERY).items
+    override suspend fun refresh(
+        query: String,
+    ) = withContext(ioDispatcher) {
+        val repos = service.searchRepositories(query).items
         repoDao.replaceAll(repos.map(RepoSummaryDto::toEntity))
-    }
-
-    private companion object {
-        const val SEARCH_QUERY = "android"
     }
 }

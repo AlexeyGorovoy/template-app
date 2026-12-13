@@ -46,11 +46,11 @@ feature/repodetail/impl   Detail screen: single StateFlow, assisted injection
 ```
 
 Rules:
-
-- A feature never depends on another feature. Features meet only in `:app`.
 - Core modules never depend on features.
 - An `api` module holds route keys and other classes visible to other modules. 
 - An `impl` contains the rest of the modules classes, unless they have an explicit reason to be visible via `api`.
+- A feature's `impl` never depends on another feature's `impl`, they meet only in `:app`.
+
 
 ## Where each pattern lives
 

@@ -2,11 +2,14 @@ package eu.alexxdev.template.feature.repolist.impl.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
+import eu.alexxdev.template.feature.repolist.api.RepoListKey
 import eu.alexxdev.template.feature.repolist.impl.domain.ObserveReposByStarsUseCase
 import eu.alexxdev.template.feature.repolist.impl.domain.RepoListRepository
 import kotlinx.coroutines.ensureActive
-import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.launchIn
@@ -15,8 +18,9 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
-@HiltViewModel
-class RepoListViewModel @Inject constructor(
+@HiltViewModel(assistedFactory = RepoListViewModel.Factory::class)
+class RepoListViewModel @AssistedInject constructor(
+    @Assisted private val key: RepoListKey,
     observeReposByStars: ObserveReposByStarsUseCase,
     private val repository: RepoListRepository,
 ) : ViewModel() {
@@ -50,7 +54,7 @@ class RepoListViewModel @Inject constructor(
 
         viewModelScope.launch {
             try {
-                repository.refresh()
+                repository.refresh(key.query)
                 apply(RepoListChange.RefreshSucceeded)
             } catch (e: Exception) {
                 ensureActive()  // rethrows CancellationException if this coroutine is cancelled
@@ -66,5 +70,10 @@ class RepoListViewModel @Inject constructor(
 
     private fun apply(change: RepoListChange) {
         state.update { current -> reduce(current, change) }
+    }
+
+    @AssistedFactory
+    interface Factory {
+        fun create(@Assisted key: RepoListKey): RepoListViewModel
     }
 }

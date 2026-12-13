@@ -16,9 +16,12 @@ class FakeRepoListRepository(
 
     var failRefresh: Boolean = false
 
+    val refreshedQueries = mutableListOf<String>()
+
     override fun observeRepos(): Flow<List<RepoSummary>> = cache
 
-    override suspend fun refresh() {
+    override suspend fun refresh(query: String) {
+        refreshedQueries += query
         if (failRefresh) throw IOException("No connection")
 
         cache.value = remote

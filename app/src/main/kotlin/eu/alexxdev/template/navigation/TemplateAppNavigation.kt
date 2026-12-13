@@ -13,9 +13,13 @@ import eu.alexxdev.template.feature.repolist.api.RepoListKey
 import eu.alexxdev.template.feature.repolist.impl.navigation.repoListEntry
 
 
+private const val DEFAULT_SEARCH_QUERY = "android"
+
 @Composable
 fun TemplateAppNavigation(modifier: Modifier = Modifier) {
-    val backStack = rememberNavBackStack(RepoListKey)
+    val backStack = rememberNavBackStack(
+        RepoListKey(DEFAULT_SEARCH_QUERY)
+    )
 
     NavDisplay(
         backStack = backStack,

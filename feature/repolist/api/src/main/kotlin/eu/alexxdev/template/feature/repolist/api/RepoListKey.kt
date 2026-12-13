@@ -5,4 +5,6 @@ import kotlinx.serialization.Serializable
 
 
 @Serializable
-data object RepoListKey : NavKey
+data class RepoListKey(
+    val query: String,
+) : NavKey

@@ -31,7 +31,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import eu.alexxdev.template.core.designsystem.component.ErrorState
@@ -44,7 +43,7 @@ import eu.alexxdev.template.feature.repolist.impl.domain.RepoSummary
 @Composable
 fun RepoListScreen(
     onRepoClick: (owner: String, name: String) -> Unit,
-    viewModel: RepoListViewModel = hiltViewModel(),
+    viewModel: RepoListViewModel,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     RepoListContent(

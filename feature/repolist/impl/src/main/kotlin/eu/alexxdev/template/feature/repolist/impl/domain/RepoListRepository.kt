@@ -6,6 +6,6 @@ interface RepoListRepository {
 
     fun observeRepos(): Flow<List<RepoSummary>>
 
-    suspend fun refresh()
+    suspend fun refresh(query: String)
 
 }
