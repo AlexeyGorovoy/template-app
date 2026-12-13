@@ -12,3 +12,15 @@ sealed interface RepoDetailUiState {
 
     data object Error : RepoDetailUiState
 }
+
+sealed interface RepoDetailEvent {
+
+    sealed interface Snackbar : RepoDetailEvent {
+
+        data class Confirm(
+            val value: String,
+        ) : Snackbar
+
+        data object StopClicking : Snackbar
+    }
+}

@@ -5,6 +5,7 @@ import eu.alexxdev.template.core.testing.MainDispatcherRule
 import eu.alexxdev.template.feature.repodetail.api.RepoDetailKey
 import eu.alexxdev.template.feature.repodetail.impl.domain.RepoDetail
 import eu.alexxdev.template.feature.repodetail.impl.domain.RepoDetailRepository
+import eu.alexxdev.template.feature.repodetail.impl.ui.RepoDetailEvent
 import eu.alexxdev.template.feature.repodetail.impl.ui.RepoDetailUiState
 import eu.alexxdev.template.feature.repodetail.impl.ui.RepoDetailViewModel
 import java.io.IOException
@@ -63,6 +64,25 @@ class RepoDetailViewModelTest {
             val actualState = expectMostRecentItem()
 
             assertEquals(expectedStateTwo, actualState)
+        }
+    }
+
+    @Test
+    fun `confirms language three times then asks to stop`() = runTest {
+        val viewModel = viewModel()
+        val language = "Kotlin"
+        viewModel.events.test {
+            repeat(3) {
+                viewModel.onLanguageClicked(language)
+                val expectedEvent = RepoDetailEvent.Snackbar.Confirm(language)
+                val actualEvent = awaitItem()
+                assertEquals(expectedEvent, actualEvent)
+            }
+
+            viewModel.onLanguageClicked(language)
+            val expectedEvent = RepoDetailEvent.Snackbar.StopClicking
+            val actualEvent = awaitItem()
+            assertEquals(expectedEvent, actualEvent)
         }
     }
 }

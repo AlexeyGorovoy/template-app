@@ -34,6 +34,7 @@ fun ErrorState(
         Text(
             text = message,
             style = MaterialTheme.typography.bodyLarge,
+            textAlign = TextAlign.Center,
         )
         Button(onClick = onRetry) {
             Text(stringResource(R.string.designsystem_retry))

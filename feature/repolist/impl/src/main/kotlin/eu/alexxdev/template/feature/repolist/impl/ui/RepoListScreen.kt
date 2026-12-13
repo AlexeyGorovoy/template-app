@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -75,8 +74,16 @@ fun RepoListContent(
 
     Scaffold(
         modifier = modifier,
-        topBar = { TopAppBar(title = { Text(stringResource(R.string.repolist_title)) }) },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(stringResource(R.string.repolist_title))
+                }
+            )
+        },
+        snackbarHost = {
+            SnackbarHost(snackbarHostState)
+        },
     ) { innerPadding ->
         val contentModifier = Modifier.padding(innerPadding)
         when {
@@ -85,9 +92,19 @@ fun RepoListContent(
                 onRefresh = { onIntent(RepoListIntent.Refresh) },
                 modifier = contentModifier,
             ) {
-                LazyColumn(modifier = Modifier.fillMaxSize()) {
-                    items(items = state.repos, key = RepoSummary::id) { repo ->
-                        RepoRow(repo = repo, onClick = { onRepoClick(repo.owner, repo.name) })
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                ) {
+                    items(
+                        items = state.repos,
+                        key = RepoSummary::id,
+                    ) { repo ->
+                        RepoRow(
+                            repo = repo,
+                            onClick = {
+                                onRepoClick(repo.owner, repo.name)
+                            },
+                        )
                         HorizontalDivider()
                     }
                 }
@@ -101,8 +118,14 @@ fun RepoListContent(
 
             state.isRefreshing -> LoadingState(modifier = contentModifier)
 
-            else -> Box(modifier = contentModifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(stringResource(R.string.repolist_empty))
+            else -> Box(
+                modifier = contentModifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = stringResource(R.string.repolist_empty),
+                    style = MaterialTheme.typography.bodyLarge,
+                )
             }
         }
     }
@@ -159,7 +182,14 @@ private fun RepoListContentPreview() {
         RepoListContent(
             state = RepoListState(
                 repos = listOf(
-                    RepoSummary(1, "android", "nowinandroid", "A fully functional Android app built with Kotlin and Jetpack Compose", 18_000, ""),
+                    RepoSummary(
+                        1,
+                        "android",
+                        "nowinandroid",
+                        "A fully functional Android app built with Kotlin and Jetpack Compose",
+                        18_000,
+                        ""
+                    ),
                     RepoSummary(2, "android", "architecture-samples", null, 44_000, ""),
                 ),
             ),

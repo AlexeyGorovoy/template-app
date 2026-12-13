@@ -60,6 +60,8 @@ Rules:
 | Single `StateFlow<UiState>` | `feature/repodetail/impl/.../ui/RepoDetailViewModel.kt` |
 | ViewModel parameter by assisted injection | `RepoDetailViewModel.kt`, `navigation/RepoDetailEntry.kt` |
 | `Screen` / `Content` split with previews | `RepoListScreen.kt`, `RepoDetailScreen.kt` |
+|One-time events modelled as state|`RepoListContract.kt`, `RepoListScreen.kt`|
+|One-time events through a Channel|`RepoDetailViewModel.kt`, `RepoDetailScreen.kt`|
 | Repository interface bound with `@Binds` | `di/RepoListModule.kt`, `di/RepoDetailModule.kt` |
 | Use case | `feature/repolist/impl/.../domain/ObserveReposByStarsUseCase.kt` |
 | Room cache as source of truth | `data/RepoListRepositoryImpl.kt`, `core/database` |
@@ -68,7 +70,7 @@ Rules:
 | Compose UI test | `feature/repodetail/impl/src/androidTest/.../RepoDetailContentTest.kt` |
 
 ## Conventions
-
+- **One-time events:** use state when the message must not be missed; use a `Channel` when losing it is harmless.
 - **Errors:** repositories throw; ViewModels catch and turn them into UI state. Generic catch and runCatching are only allowed when CancellationException is explicitly re-thrown. (better enforced with detekt?)
 - **DTOs**: entities and domain models declare only the fields a screen uses. The Json config ignores unknown keys.
 - **Navigation:** features expose one entry function and report user actions through callbacks; only `:app` touches the back stack when connecting features together.

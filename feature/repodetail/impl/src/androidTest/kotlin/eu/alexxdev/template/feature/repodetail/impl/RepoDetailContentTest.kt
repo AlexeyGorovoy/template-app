@@ -32,7 +32,12 @@ class RepoDetailContentTest {
 
         composeRule.setContent {
             TemplateAppTheme {
-                RepoDetailContent(uiState = RepoDetailUiState.Content(repo), onBack = {}, onRetry = {})
+                RepoDetailContent(
+                    uiState = RepoDetailUiState.Content(repo),
+                    onBack = {},
+                    onRetry = {},
+                    onLanguageClicked = {},
+                )
             }
         }
 
@@ -48,7 +53,12 @@ class RepoDetailContentTest {
 
         composeRule.setContent {
             TemplateAppTheme {
-                RepoDetailContent(uiState = RepoDetailUiState.Error, onBack = {}, onRetry = { retried = true })
+                RepoDetailContent(
+                    uiState = RepoDetailUiState.Error,
+                    onBack = {},
+                    onRetry = { retried = true },
+                    onLanguageClicked = {},
+                )
             }
         }
 

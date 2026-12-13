@@ -8,9 +8,12 @@ import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
 import eu.alexxdev.template.feature.repodetail.api.RepoDetailKey
 import eu.alexxdev.template.feature.repodetail.impl.domain.RepoDetailRepository
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
@@ -23,6 +26,11 @@ class RepoDetailViewModel @AssistedInject constructor(
 
     val uiState: StateFlow<RepoDetailUiState>
         field = MutableStateFlow<RepoDetailUiState>(RepoDetailUiState.Loading)
+
+    private val _events: Channel<RepoDetailEvent> = Channel(Channel.BUFFERED)
+    val events: Flow<RepoDetailEvent> = _events.receiveAsFlow()
+
+    private var languageClickCount = 0
 
     init {
         load()
@@ -47,8 +55,23 @@ class RepoDetailViewModel @AssistedInject constructor(
         return RepoDetailUiState.Error
     }
 
+    fun onLanguageClicked(value: String) {
+        val event = if (languageClickCount < MAX_LANGUAGE_CLICK_COUNT) {
+            languageClickCount++
+            RepoDetailEvent.Snackbar.Confirm(value)
+        } else {
+            RepoDetailEvent.Snackbar.StopClicking
+        }
+
+        _events.trySend(event)
+    }
+
     @AssistedFactory
     interface Factory {
         fun create(@Assisted key: RepoDetailKey): RepoDetailViewModel
+    }
+
+    private companion object {
+        private const val MAX_LANGUAGE_CLICK_COUNT = 3
     }
 }
