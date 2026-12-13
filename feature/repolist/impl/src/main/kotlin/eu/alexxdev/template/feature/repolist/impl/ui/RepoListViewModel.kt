@@ -33,6 +33,10 @@ class RepoListViewModel @Inject constructor(
     }
 
     fun onIntent(intent: RepoListIntent) {
+        /**
+         * If the new state can be computed from the current state and the input alone, apply a Change.
+         * If work has to happen first, call a function that applies Changes as facts become known.
+         * */
         when (intent) {
             RepoListIntent.Refresh -> refresh()
             RepoListIntent.ErrorShown -> apply(RepoListChange.ErrorShown)

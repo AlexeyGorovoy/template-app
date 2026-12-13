@@ -35,23 +35,35 @@ internal fun reduce(state: RepoListState, change: RepoListChange): RepoListState
     return when (change) {
 
         is RepoListChange.ReposLoaded -> {
-            state.copy(repos = change.repos)
+            state.copy(
+                repos = change.repos,
+            )
         }
 
         RepoListChange.RefreshStarted -> {
-            state.copy(isRefreshing = true, refreshFailed = false)
+            state.copy(
+                isRefreshing = true,
+                refreshFailed = false,
+            )
         }
 
         RepoListChange.RefreshSucceeded -> {
-            state.copy(isRefreshing = false)
+            state.copy(
+                isRefreshing = false,
+            )
         }
 
         RepoListChange.RefreshFailed -> {
-            state.copy(isRefreshing = false, refreshFailed = true)
+            state.copy(
+                isRefreshing = false,
+                refreshFailed = true,
+            )
         }
 
         RepoListChange.ErrorShown -> {
-            state.copy(refreshFailed = false)
+            state.copy(
+                refreshFailed = false,
+            )
         }
 
     }
