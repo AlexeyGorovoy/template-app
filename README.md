@@ -80,8 +80,8 @@ Rules:
 1. Create `feature/<name>/api` and apply `libs.plugins.templateapp.feature.api`;
 2. Create `feature/<name>/impl` and apply `libs.plugins.templateapp.feature.impl`;
 3. Add both to `settings.gradle.kts`, and set a `namespace` in each;
-5. The `impl` module depends on own `api`, `core` modules that it actually uses and other `api` modules neede for navigation;
-6. Navigation: `api` declares a route key implementing `NavKey`; `impl` adds an extension entry function;
-7. In `:app`, add both modules to `app/build.gradle.kts` and call the entry function in `TemplateAppNavigation.kt`, wiring its callbacks to the back stack.
+4. The `impl` module depends on own `api`, `core` modules that it actually uses and other `api` modules needed for navigation;
+5. Navigation: `api` declares a route key implementing `NavKey`; `impl` adds an extension entry function; 
+6. In `:app`, add both modules to `app/build.gradle.kts` and call the entry function in `TemplateAppNavigation.kt`, wiring its callbacks to the back stack.
 
-// note - this should probably be a Claude skill?
+// note - in real repo adding a feature should probably be a Claude skill?

@@ -21,20 +21,28 @@ fun TemplateAppNavigation(modifier: Modifier = Modifier) {
         RepoListKey(DEFAULT_SEARCH_QUERY)
     )
 
+    fun goBack() {
+        if (backStack.size > 1) {
+            backStack.removeLastOrNull()
+        }
+    }
+
     NavDisplay(
         backStack = backStack,
         modifier = modifier,
-        onBack = { backStack.removeLastOrNull() },
+        onBack = ::goBack,
         entryDecorators = listOf(
             rememberSaveableStateHolderNavEntryDecorator(),
             rememberViewModelStoreNavEntryDecorator(),
         ),
         entryProvider = entryProvider {
             repoListEntry(
-                onRepoClick = { owner, name -> backStack.add(RepoDetailKey(owner, name)) },
+                onRepoClick = { owner, name ->
+                    backStack.add(RepoDetailKey(owner, name))
+                },
             )
             repoDetailEntry(
-                onBack = { backStack.removeLastOrNull() },
+                onBack = ::goBack,
             )
         },
     )
